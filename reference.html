@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-en="SEHE Cheat Sheet" data-zh="SEHE速查表">SEHE Cheat Sheet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header"><nav class="nav-inner"><span class="nav-logo"><span>⚙</span> <span data-en="Skills & Harness Eng." data-zh="技能与工具链工程">Skills & Harness Eng.</span></span><ul class="nav-links"><li><a href="index.html" data-en="Home" data-zh="首页">Home</a></li><li><a href="skills.html" data-en="Skills Track" data-zh="技能学习路径">Skills Track</a></li><li><a href="harness.html" data-en="Harness Track" data-zh="工具链学习路径">Harness Track</a></li><li><a href="reference.html" data-en="Reference" data-zh="参考手册">Reference</a></li></ul><div class="nav-right"><span class="nav-progress" id="nav-progress"></span><button class="btn-icon" id="lang-toggle">中文</button></div></nav></header>
+
+<section class="section">
+  <div class="container">
+    <div class="page-header"><div class="track-label" data-en="Cheat Sheet" data-zh="速查表">Cheat Sheet</div><h1 data-en="Skills + Harness Reference" data-zh="技能 + 工具链参考">Skills + Harness Reference</h1><p data-en="Print-friendly cards for day-to-day AI agent engineering." data-zh="适合打印的日常AI智能体工程参考卡片。">Print-friendly cards for day-to-day AI agent engineering.</p></div>
+
+    <div class="ref-grid">
+      <article class="ref-card full" id="skill-template"><h3 data-en="Annotated SKILL.md Template" data-zh="带注释的SKILL.md模板">Annotated SKILL.md Template</h3><pre><code>---
+name: my-skill                # unique id
+version: 1.0.0                # semver
+summary: One-line purpose
+triggers:
+  - intent: "user asks for X" # semantic trigger
+  - exact: "/x"               # deterministic trigger
+inputs:
+  required: [context_blob]
+outputs:
+  format: markdown
+safety:
+  disallow: [secrets, pii]
+---
+# Mission
+Do X with these constraints.
+
+## Steps
+1. Validate input
+2. Execute procedure
+3. Return structured output
+
+## Do Not
+- Hallucinate unavailable data
+- Ignore policy rules</code></pre></article>
+
+      <article class="ref-card" id="harness-checklist"><h3 data-en="Harness Component Checklist" data-zh="工具链组件检查清单">Harness Component Checklist</h3><ul class="checklist"><li>Context assembly pipeline</li><li>Tool permissions and budgets</li><li>Guardrail middleware</li><li>Validation and repair loop</li><li>Tracing + metrics + alerts</li><li>Fallback and escalation path</li></ul></article>
+
+      <article class="ref-card" id="terms"><h3 data-en="Glossary" data-zh="术语表">Glossary</h3><ul class="term-list"><li><strong>Skill:</strong> Reusable instruction package injected at runtime.</li><li><strong>Harness:</strong> System wrapper around a model that controls behavior.</li><li><strong>Trigger:</strong> Condition that activates a skill.</li><li><strong>Observability:</strong> Logs, metrics, and traces for agent actions.</li></ul></article>
+
+      <article class="ref-card full" id="decision-matrix"><h3 data-en="Decision Matrix" data-zh="决策矩阵">Decision Matrix</h3><table class="compare-table"><tr><th>Approach</th><th data-en="Strength" data-zh="优势">Strength</th><th data-en="Tradeoff" data-zh="代价">Tradeoff</th></tr><tr><td>Skills</td><td>Reusable behavior packs</td><td>Needs careful trigger design</td></tr><tr><td>RAG</td><td>Fresh knowledge retrieval</td><td>Depends on indexing quality</td></tr><tr><td>Fine-tuning</td><td>Deep behavior/style shift</td><td>Higher cost and slower iteration</td></tr><tr><td>System Prompt</td><td>Simple baseline steering</td><td>Hard to scale/compose</td></tr></table></article>
+
+      <article class="ref-card" id="triggers"><h3 data-en="Trigger Examples" data-zh="触发模式示例">Trigger Examples</h3><ul class="term-list"><li><strong>Exact:</strong> <code>/commit</code>, <code>/triage</code></li><li><strong>Intent:</strong> "review this PR", "summarize incident"</li><li><strong>Contextual:</strong> file extension + repo state + user goal</li></ul></article>
+
+      <article class="ref-card" id="formula"><h3 data-en="Reference Card" data-zh="参考卡">Reference Card</h3><div class="diagram"><div class="diagram-row"><div class="diagram-box accent">Agent</div><div class="diagram-arrow">=</div><div class="diagram-box">Model</div><div class="diagram-arrow">+</div><div class="diagram-box purple">Harness</div></div><div class="diagram-caption" data-en="Harness quality determines real-world reliability." data-zh="工具链质量决定真实世界可靠性。">Harness quality determines real-world reliability.</div></div></article>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><p data-en="SEHE Reference" data-zh="SEHE参考手册">SEHE Reference</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

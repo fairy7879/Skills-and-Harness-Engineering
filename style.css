@@ -960,3 +960,9 @@ pre code {
   .hero-actions .btn { justify-content: center; }
   .compare-table { font-size: 0.78rem; }
 }
+
+@media print {
+  .site-header, .site-footer, .btn, .btn-icon, .quiz-block { display: none !important; }
+  body { background: #fff; color: #111; }
+  .ref-card, .compare-table td, .compare-table th, pre { border-color: #ccc; background: #fff; color: #111; }
+}
