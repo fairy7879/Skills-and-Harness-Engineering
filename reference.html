@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-en="Reference — Skills & Harness Engineering" data-zh="参考手册 — 技能与工具链工程">Reference — Skills &amp; Harness Engineering</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── Header ───────────────────────────────────── -->
+<header class="site-header">
+  <nav class="nav-inner">
+    <span class="nav-logo"><span>⚙</span> <span data-en="Skills & Harness Eng." data-zh="技能与工具链工程">Skills &amp; Harness Eng.</span></span>
+    <ul class="nav-links">
+      <li><a href="index.html" data-en="Home" data-zh="首页">Home</a></li>
+      <li><a href="skills.html" data-en="Skills Track" data-zh="技能学习路径">Skills Track</a></li>
+      <li><a href="harness.html" data-en="Harness Track" data-zh="工具链学习路径">Harness Track</a></li>
+      <li><a href="reference.html" data-en="Reference" data-zh="参考手册">Reference</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-progress" id="nav-progress"></span>
+      <button class="btn-icon" id="lang-toggle">中文</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ── Page Content ─────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="page-header">
+      <div class="track-label" data-en="Quick Reference" data-zh="快速参考">Quick Reference</div>
+      <h1 data-en="Skills & Harness Cheat Sheet" data-zh="技能与工具链速查表">Skills &amp; Harness Cheat Sheet</h1>
+      <p data-en="Everything you need at a glance — formulas, templates, checklists, and glossary for skills and harness engineering." data-zh="一目了然——技能与工具链工程的公式、模板、检查清单和术语表。">Everything you need at a glance — formulas, templates, checklists, and glossary for skills and harness engineering.</p>
+    </div>
+
+    <div class="ref-grid">
+
+      <!-- ── 1. Core Formula (full width) ──────────── -->
+      <div class="ref-card full">
+        <h3 data-en="Core Formula" data-zh="核心公式">Core Formula</h3>
+        <div class="equation-row" style="margin-bottom:1.5rem;">
+          <div class="eq-part">
+            <div class="eq-icon">🤖</div>
+            <div class="eq-label" data-en="Model" data-zh="模型">Model</div>
+            <div class="eq-desc" data-en="Base language model — provides raw reasoning and generation capability" data-zh="基础语言模型——提供原始推理和生成能力">Base language model — provides raw reasoning and generation capability</div>
+          </div>
+          <div class="eq-op">+</div>
+          <div class="eq-part">
+            <div class="eq-icon">🧠</div>
+            <div class="eq-label" data-en="Skills" data-zh="技能">Skills</div>
+            <div class="eq-desc" data-en="Reusable instruction packages that inject domain expertise into conversations" data-zh="可复用的指令包，将领域专业知识注入对话">Reusable instruction packages that inject domain expertise into conversations</div>
+          </div>
+          <div class="eq-op">+</div>
+          <div class="eq-part">
+            <div class="eq-icon">🔧</div>
+            <div class="eq-label" data-en="Harness" data-zh="工具链">Harness</div>
+            <div class="eq-desc" data-en="Context, guardrails, feedback loops, and observability that ensure reliability" data-zh="上下文、护栏、反馈循环和可观测性，确保可靠性">Context, guardrails, feedback loops, and observability that ensure reliability</div>
+          </div>
+          <div class="eq-op">=</div>
+          <div class="eq-result">
+            <div class="eq-icon">⚡</div>
+            <div class="eq-label" data-en="Production-Ready Agent" data-zh="生产就绪智能体">Production-Ready Agent</div>
+          </div>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); text-align:center;" data-en="You don't improve the agent by swapping the model — you improve it by engineering better skills and a better harness." data-zh="提升智能体的方式不是更换模型——而是设计更好的技能和更好的工具链。">You don't improve the agent by swapping the model — you improve it by engineering better skills and a better harness.</p>
+      </div>
+
+      <!-- ── 2. SKILL.md Template ──────────────────── -->
+      <div class="ref-card">
+        <h3 data-en="SKILL.md Template" data-zh="SKILL.md 模板">SKILL.md Template</h3>
+        <div class="code-block">
+          <button class="copy-btn" data-en="Copy" data-zh="复制">Copy</button>
+          <pre><code>---
+name: my-skill
+description: Brief purpose
+version: 1.0.0
+author: your-name
+triggers:
+  - type: exact
+    pattern: "/my-skill"
+  - type: intent
+    pattern: "when the user asks to..."
+  - type: glob
+    pattern: "**/*.test.ts"
+tags:
+  - category
+  - domain
+---
+
+# Instructions
+
+## Context
+Background the agent needs.
+
+## Rules
+- ALWAYS do X
+- NEVER do Y
+
+## Steps
+1. First action
+2. Second action
+
+## Output Format
+Describe expected output.
+
+## Examples
+Show input/output pairs.</code></pre>
+        </div>
+      </div>
+
+      <!-- ── 3. Trigger Types ─────────────────────── -->
+      <div class="ref-card">
+        <h3 data-en="Trigger Types" data-zh="触发器类型">Trigger Types</h3>
+        <ul class="term-list">
+          <li>
+            <strong data-en="Exact String" data-zh="精确字符串">Exact String</strong><br>
+            <span data-en="Activates on a literal phrase." data-zh="通过字面短语激活。">Activates on a literal phrase.</span><br>
+            <code>/commit</code>, <code>/review-pr</code>
+          </li>
+          <li>
+            <strong data-en="Intent-Based" data-zh="基于意图">Intent-Based</strong><br>
+            <span data-en="Activates when the user's intent matches a description." data-zh="当用户意图与描述匹配时激活。">Activates when the user's intent matches a description.</span><br>
+            <code data-en="&quot;when the user asks to refactor code&quot;" data-zh="&quot;当用户要求重构代码时&quot;">"when the user asks to refactor code"</code>
+          </li>
+          <li>
+            <strong data-en="Glob Pattern" data-zh="Glob 模式">Glob Pattern</strong><br>
+            <span data-en="Activates when a matching file is referenced." data-zh="当引用匹配的文件时激活。">Activates when a matching file is referenced.</span><br>
+            <code>**/*.test.ts</code>, <code>src/**/*.py</code>
+          </li>
+          <li>
+            <strong data-en="Event-Based" data-zh="基于事件">Event-Based</strong><br>
+            <span data-en="Activates on system events." data-zh="基于系统事件激活。">Activates on system events.</span><br>
+            <span data-en="On file save, on PR creation, on error" data-zh="文件保存时、PR创建时、出错时">On file save, on PR creation, on error</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ── 4. Harness Components ────────────────── -->
+      <div class="ref-card">
+        <h3 data-en="Harness Components" data-zh="工具链组件">Harness Components</h3>
+        <ul class="term-list">
+          <li>
+            <strong data-en="Context Engineering" data-zh="上下文工程">Context Engineering</strong><br>
+            <span data-en="Curating and managing the information the agent sees at each step." data-zh="策划和管理智能体在每一步所看到的信息。">Curating and managing the information the agent sees at each step.</span>
+          </li>
+          <li>
+            <strong data-en="Guardrails" data-zh="护栏">Guardrails</strong><br>
+            <span data-en="Input/output constraints that keep the agent within safe boundaries." data-zh="输入/输出约束，将智能体保持在安全边界内。">Input/output constraints that keep the agent within safe boundaries.</span>
+          </li>
+          <li>
+            <strong data-en="Feedback Loops" data-zh="反馈循环">Feedback Loops</strong><br>
+            <span data-en="Mechanisms for the agent to detect errors and self-correct iteratively." data-zh="让智能体检测错误并迭代自我纠正的机制。">Mechanisms for the agent to detect errors and self-correct iteratively.</span>
+          </li>
+          <li>
+            <strong data-en="Observability" data-zh="可观测性">Observability</strong><br>
+            <span data-en="Logging, tracing, and metrics that reveal what the agent is doing and why." data-zh="日志、追踪和指标，揭示智能体在做什么以及为什么。">Logging, tracing, and metrics that reveal what the agent is doing and why.</span>
+          </li>
+          <li>
+            <strong data-en="Tool Integration" data-zh="工具集成">Tool Integration</strong><br>
+            <span data-en="Well-defined tool schemas and APIs the agent can invoke to take action." data-zh="智能体可调用的定义明确的工具模式和API。">Well-defined tool schemas and APIs the agent can invoke to take action.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ── 5. Harness Design Checklist ──────────── -->
+      <div class="ref-card">
+        <h3 data-en="Harness Design Checklist" data-zh="工具链设计检查清单">Harness Design Checklist</h3>
+        <ul class="checklist">
+          <li data-en="Define agent scope and boundaries" data-zh="定义智能体范围和边界">Define agent scope and boundaries</li>
+          <li data-en="Map context requirements" data-zh="梳理上下文需求">Map context requirements</li>
+          <li data-en="Design tool set with schemas" data-zh="设计带有模式的工具集">Design tool set with schemas</li>
+          <li data-en="Add input/output guardrails" data-zh="添加输入/输出护栏">Add input/output guardrails</li>
+          <li data-en="Build feedback loops for error correction" data-zh="构建错误纠正的反馈循环">Build feedback loops for error correction</li>
+          <li data-en="Add logging and observability" data-zh="添加日志和可观测性">Add logging and observability</li>
+          <li data-en="Write test scenarios" data-zh="编写测试场景">Write test scenarios</li>
+          <li data-en="Plan graceful degradation" data-zh="规划优雅降级">Plan graceful degradation</li>
+        </ul>
+      </div>
+
+      <!-- ── 6. Skills Best Practices ─────────────── -->
+      <div class="ref-card">
+        <h3 data-en="Skills Best Practices" data-zh="技能最佳实践">Skills Best Practices</h3>
+        <ul class="term-list">
+          <li>
+            <strong data-en="DO: Keep skills single-purpose" data-zh="要：保持技能单一职责">DO: Keep skills single-purpose</strong><br>
+            <span data-en="Each skill should do one thing well. Compose multiple skills for complex tasks." data-zh="每个技能应只做好一件事。复杂任务应组合多个技能。">Each skill should do one thing well. Compose multiple skills for complex tasks.</span>
+          </li>
+          <li>
+            <strong data-en="DO: Write directive instructions" data-zh="要：编写指令性内容">DO: Write directive instructions</strong><br>
+            <span data-en="Use clear rules, steps, and examples — write for the model, not for humans." data-zh="使用清晰的规则、步骤和示例——为模型编写，而非为人类。">Use clear rules, steps, and examples — write for the model, not for humans.</span>
+          </li>
+          <li>
+            <strong data-en="DO: Define trigger/no-trigger conditions" data-zh="要：定义触发/不触发条件">DO: Define trigger/no-trigger conditions</strong><br>
+            <span data-en="Explicitly state when the skill should and should NOT activate." data-zh="明确说明技能何时应该和不应该激活。">Explicitly state when the skill should and should NOT activate.</span>
+          </li>
+          <li>
+            <strong data-en="DON'T: Overload a single skill" data-zh="不要：给单个技能过多职责">DON'T: Overload a single skill</strong><br>
+            <span data-en="Avoid stuffing multiple responsibilities into one skill file." data-zh="避免将多种职责塞入一个技能文件。">Avoid stuffing multiple responsibilities into one skill file.</span>
+          </li>
+          <li>
+            <strong data-en="DON'T: Use vague instructions" data-zh="不要：使用模糊指令">DON'T: Use vague instructions</strong><br>
+            <span data-en="Avoid ambiguous language like 'try to' or 'maybe'. Be precise." data-zh="避免模糊语言如'尝试'或'也许'。要精确。">Avoid ambiguous language like 'try to' or 'maybe'. Be precise.</span>
+          </li>
+          <li>
+            <strong data-en="DON'T: Skip testing" data-zh="不要：跳过测试">DON'T: Skip testing</strong><br>
+            <span data-en="Always test skills against edge cases and adversarial inputs before deploying." data-zh="部署前始终针对边缘情况和对抗性输入测试技能。">Always test skills against edge cases and adversarial inputs before deploying.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ── 7. Key Terms Glossary (full width) ──── -->
+      <div class="ref-card full">
+        <h3 data-en="Key Terms Glossary" data-zh="关键术语表">Key Terms Glossary</h3>
+        <ul class="term-list">
+          <li>
+            <strong data-en="Skill" data-zh="技能（Skill）">Skill</strong> —
+            <span data-en="A reusable, modular instruction package (typically a SKILL.md file) that injects domain expertise into an AI agent's context at inference time." data-zh="一个可复用的模块化指令包（通常为SKILL.md文件），在推理时将领域专业知识注入AI智能体的上下文。">A reusable, modular instruction package (typically a SKILL.md file) that injects domain expertise into an AI agent's context at inference time.</span>
+          </li>
+          <li>
+            <strong data-en="Harness" data-zh="工具链（Harness）">Harness</strong> —
+            <span data-en="The surrounding system of context, tools, guardrails, feedback loops, and observability that wraps a model and turns it into a reliable agent." data-zh="包裹模型并将其转变为可靠智能体的上下文、工具、护栏、反馈循环和可观测性等外围系统。">The surrounding system of context, tools, guardrails, feedback loops, and observability that wraps a model and turns it into a reliable agent.</span>
+          </li>
+          <li>
+            <strong data-en="Trigger" data-zh="触发器（Trigger）">Trigger</strong> —
+            <span data-en="A pattern (exact string, intent, glob, or event) that determines when a skill should be activated in a conversation." data-zh="一种模式（精确字符串、意图、glob或事件），决定技能何时在对话中被激活。">A pattern (exact string, intent, glob, or event) that determines when a skill should be activated in a conversation.</span>
+          </li>
+          <li>
+            <strong data-en="Frontmatter" data-zh="前置数据（Frontmatter）">Frontmatter</strong> —
+            <span data-en="The YAML metadata block at the top of a SKILL.md file, delimited by triple dashes (---), containing name, triggers, version, and other metadata." data-zh="SKILL.md文件顶部的YAML元数据块，由三个破折号（---）分隔，包含名称、触发器、版本等元数据。">The YAML metadata block at the top of a SKILL.md file, delimited by triple dashes (---), containing name, triggers, version, and other metadata.</span>
+          </li>
+          <li>
+            <strong data-en="Instruction Body" data-zh="指令正文（Instruction Body）">Instruction Body</strong> —
+            <span data-en="The Markdown content below the frontmatter in a SKILL.md file that contains the actual instructions, rules, steps, and examples for the agent." data-zh="SKILL.md文件中前置数据下方的Markdown内容，包含智能体的实际指令、规则、步骤和示例。">The Markdown content below the frontmatter in a SKILL.md file that contains the actual instructions, rules, steps, and examples for the agent.</span>
+          </li>
+          <li>
+            <strong data-en="Context Engineering" data-zh="上下文工程（Context Engineering）">Context Engineering</strong> —
+            <span data-en="The discipline of designing what information an agent has access to, how it is structured, and when it is provided." data-zh="设计智能体可以访问哪些信息、如何结构化以及何时提供的学科。">The discipline of designing what information an agent has access to, how it is structured, and when it is provided.</span>
+          </li>
+          <li>
+            <strong data-en="Guardrail" data-zh="护栏（Guardrail）">Guardrail</strong> —
+            <span data-en="A constraint applied to an agent's inputs or outputs to prevent unsafe, off-topic, or incorrect behavior." data-zh="应用于智能体输入或输出的约束，防止不安全、偏离主题或错误的行为。">A constraint applied to an agent's inputs or outputs to prevent unsafe, off-topic, or incorrect behavior.</span>
+          </li>
+          <li>
+            <strong data-en="Feedback Loop" data-zh="反馈循环（Feedback Loop）">Feedback Loop</strong> —
+            <span data-en="A mechanism where agent output is evaluated (by tools, tests, or another model) and errors are fed back for correction." data-zh="一种机制，智能体的输出被（工具、测试或另一个模型）评估，错误被反馈以供纠正。">A mechanism where agent output is evaluated (by tools, tests, or another model) and errors are fed back for correction.</span>
+          </li>
+          <li>
+            <strong data-en="Observability" data-zh="可观测性（Observability）">Observability</strong> —
+            <span data-en="The ability to understand an agent's internal state and decision-making through logs, traces, and metrics." data-zh="通过日志、追踪和指标了解智能体内部状态和决策过程的能力。">The ability to understand an agent's internal state and decision-making through logs, traces, and metrics.</span>
+          </li>
+          <li>
+            <strong data-en="Agent" data-zh="智能体（Agent）">Agent</strong> —
+            <span data-en="A system composed of a base model plus a harness (and optionally skills) that can take actions, use tools, and accomplish goals autonomously." data-zh="由基础模型加上工具链（以及可选的技能）组成的系统，能够自主执行操作、使用工具并完成目标。">A system composed of a base model plus a harness (and optionally skills) that can take actions, use tools, and accomplish goals autonomously.</span>
+          </li>
+          <li>
+            <strong data-en="Skill Composition" data-zh="技能组合（Skill Composition）">Skill Composition</strong> —
+            <span data-en="Combining multiple skills together so they activate simultaneously or in sequence for complex, multi-step tasks." data-zh="将多个技能组合在一起，使它们同时或按顺序激活以完成复杂的多步骤任务。">Combining multiple skills together so they activate simultaneously or in sequence for complex, multi-step tasks.</span>
+          </li>
+          <li>
+            <strong data-en="Test Harness" data-zh="测试工具链（Test Harness）">Test Harness</strong> —
+            <span data-en="Infrastructure that isolates and exercises an agent in controlled scenarios to validate its behavior before production deployment." data-zh="在受控场景中隔离和测试智能体以在生产部署前验证其行为的基础设施。">Infrastructure that isolates and exercises an agent in controlled scenarios to validate its behavior before production deployment.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ── 8. Common Patterns (full width) ─────── -->
+      <div class="ref-card full">
+        <h3 data-en="Common Patterns" data-zh="常见模式">Common Patterns</h3>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th data-en="Pattern" data-zh="模式">Pattern</th>
+              <th data-en="When to Use" data-zh="适用场景">When to Use</th>
+              <th data-en="Example" data-zh="示例">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-en="Single Skill Dispatch" data-zh="单技能调度">Single Skill Dispatch</strong></td>
+              <td data-en="A user request maps cleanly to one skill with a clear trigger." data-zh="用户请求能清晰地映射到一个具有明确触发器的技能。">A user request maps cleanly to one skill with a clear trigger.</td>
+              <td data-en="User types /commit — the commit skill activates and handles the entire workflow." data-zh="用户输入 /commit —— 提交技能激活并处理整个工作流。">User types <code>/commit</code> — the commit skill activates and handles the entire workflow.</td>
+            </tr>
+            <tr>
+              <td><strong data-en="Multi-Skill Composition" data-zh="多技能组合">Multi-Skill Composition</strong></td>
+              <td data-en="A complex task requires expertise from multiple domains simultaneously." data-zh="一个复杂任务同时需要多个领域的专业知识。">A complex task requires expertise from multiple domains simultaneously.</td>
+              <td data-en="A PR review triggers both the code-review skill and the security-audit skill together." data-zh="PR审查同时触发代码审查技能和安全审计技能。">A PR review triggers both the code-review skill and the security-audit skill together.</td>
+            </tr>
+            <tr>
+              <td><strong data-en="Scope-First Design" data-zh="范围优先设计">Scope-First Design</strong></td>
+              <td data-en="Starting a new agent or skill — define what it should NOT do before what it should do." data-zh="开始构建新智能体或技能——先定义不应该做什么，再定义应该做什么。">Starting a new agent or skill — define what it should NOT do before what it should do.</td>
+              <td data-en="A deploy agent is explicitly scoped to staging only — it refuses production deploys." data-zh="部署智能体被明确限定为仅用于预发布环境——拒绝生产部署。">A deploy agent is explicitly scoped to staging only — it refuses production deploys.</td>
+            </tr>
+            <tr>
+              <td><strong data-en="Feedback-Driven Retry" data-zh="反馈驱动重试">Feedback-Driven Retry</strong></td>
+              <td data-en="The agent's output may contain errors that can be caught by automated checks." data-zh="智能体的输出可能包含可被自动检查捕获的错误。">The agent's output may contain errors that can be caught by automated checks.</td>
+              <td data-en="Agent writes code, linter finds errors, errors are fed back, agent fixes and retries." data-zh="智能体编写代码，检查工具发现错误，错误被反馈，智能体修复并重试。">Agent writes code, linter finds errors, errors are fed back, agent fixes and retries.</td>
+            </tr>
+            <tr>
+              <td><strong data-en="Graceful Degradation" data-zh="优雅降级">Graceful Degradation</strong></td>
+              <td data-en="External tools or APIs may be unavailable, and the agent must still respond helpfully." data-zh="外部工具或API可能不可用，智能体仍需提供有用的响应。">External tools or APIs may be unavailable, and the agent must still respond helpfully.</td>
+              <td data-en="If the search tool times out, the agent explains the limitation and offers alternatives instead of failing silently." data-zh="如果搜索工具超时，智能体解释限制并提供替代方案，而不是静默失败。">If the search tool times out, the agent explains the limitation and offers alternatives instead of failing silently.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- /ref-grid -->
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────── -->
+<footer class="site-footer">
+  <p data-en="Skills & Harness Engineering Learning Site · Static HTML/CSS/JS · No tracking" data-zh="技能与工具链工程学习网站 · 纯HTML/CSS/JS · 无跟踪">Skills &amp; Harness Engineering Learning Site · Static HTML/CSS/JS · No tracking</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
