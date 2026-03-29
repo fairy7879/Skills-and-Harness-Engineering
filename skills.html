@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-en="Skills Engineering Track" data-zh="技能工程学习路径">Skills Engineering Track</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav-inner">
+    <span class="nav-logo"><span>⚙</span> <span data-en="Skills & Harness Eng." data-zh="技能与工具链工程">Skills & Harness Eng.</span></span>
+    <ul class="nav-links">
+      <li><a href="index.html" data-en="Home" data-zh="首页">Home</a></li>
+      <li><a href="skills.html" data-en="Skills Track" data-zh="技能学习路径">Skills Track</a></li>
+      <li><a href="harness.html" data-en="Harness Track" data-zh="工具链学习路径">Harness Track</a></li>
+      <li><a href="reference.html" data-en="Reference" data-zh="参考手册">Reference</a></li>
+    </ul>
+    <div class="nav-right"><span class="nav-progress" id="nav-progress"></span><button class="btn-icon" id="lang-toggle">中文</button></div>
+  </nav>
+</header>
+
+<div class="lesson-layout">
+  <aside class="sidebar">
+    <div class="sidebar-progress" data-progress-ids="skills-1.1,skills-1.2,skills-1.3,skills-2.1,skills-2.2,skills-2.3,skills-3.1,skills-3.2,skills-3.3,skills-4.1,skills-4.2">
+      <div class="sidebar-progress-title" data-en="Skills Progress" data-zh="技能进度">Skills Progress</div>
+      <div class="progress-label"></div><div class="progress-wrap"><div class="progress-fill"></div></div>
+    </div>
+    <div class="module-group"><div class="module-title">M1</div>
+      <a class="lesson-link" href="#skills-1.1" data-lesson-id="skills-1.1"><span class="lesson-check"></span>1.1 Foundations</a>
+      <a class="lesson-link" href="#skills-1.2" data-lesson-id="skills-1.2"><span class="lesson-check"></span>1.2 Ecosystem</a>
+      <a class="lesson-link" href="#skills-1.3" data-lesson-id="skills-1.3"><span class="lesson-check"></span>1.3 Alternatives</a>
+    </div>
+    <div class="module-group"><div class="module-title">M2</div>
+      <a class="lesson-link" href="#skills-2.1" data-lesson-id="skills-2.1"><span class="lesson-check"></span>2.1 Anatomy</a>
+      <a class="lesson-link" href="#skills-2.2" data-lesson-id="skills-2.2"><span class="lesson-check"></span>2.2 Triggers</a>
+      <a class="lesson-link" href="#skills-2.3" data-lesson-id="skills-2.3"><span class="lesson-check"></span>2.3 YAML</a>
+    </div>
+    <div class="module-group"><div class="module-title">M3</div>
+      <a class="lesson-link" href="#skills-3.1" data-lesson-id="skills-3.1"><span class="lesson-check"></span>3.1 Body Design</a>
+      <a class="lesson-link" href="#skills-3.2" data-lesson-id="skills-3.2"><span class="lesson-check"></span>3.2 Walkthrough</a>
+      <a class="lesson-link" href="#skills-3.3" data-lesson-id="skills-3.3"><span class="lesson-check"></span>3.3 Testing</a>
+    </div>
+    <div class="module-group"><div class="module-title">M4</div>
+      <a class="lesson-link" href="#skills-4.1" data-lesson-id="skills-4.1"><span class="lesson-check"></span>4.1 Composition</a>
+      <a class="lesson-link" href="#skills-4.2" data-lesson-id="skills-4.2"><span class="lesson-check"></span>4.2 Pitfalls</a>
+    </div>
+  </aside>
+
+  <main class="lesson-main">
+    <div class="page-header"><div class="track-label" data-en="Track A" data-zh="路径A">Track A</div><h1 data-en="Skills Engineering" data-zh="技能工程">Skills Engineering</h1><p data-en="4 modules, 11 lessons: build reusable SKILL.md packages with reliable triggers and test loops." data-zh="4个模块，11节课：构建可复用的SKILL.md包，并使用可靠触发器与测试循环。">4 modules, 11 lessons: build reusable SKILL.md packages with reliable triggers and test loops.</p></div>
+
+    <section class="lesson-section" id="skills-1.1"><h2><span class="lesson-num">1.1</span><span data-en="What Is a Skill?" data-zh="什么是技能？">What Is a Skill?</span></h2><div class="lesson-body"><p data-en="A skill is a packaged instruction set injected at runtime. It gives an agent repeatable expertise without modifying model weights." data-zh="技能是在运行时注入的指令包。它在不修改模型权重的前提下，为智能体提供可重复的专业能力。">A skill is a packaged instruction set injected at runtime.</p></div><div class="quiz-block" data-quiz-id="skills-1.1"></div><label class="lesson-complete-row" data-lesson-id="skills-1.1"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-1.2"><h2><span class="lesson-num">1.2</span><span data-en="Skills Ecosystem" data-zh="技能生态">Skills Ecosystem</span></h2><div class="lesson-body"><p data-en="A production agent usually uses many small skills: commit skill, incident triage skill, report skill, etc. Keep each one focused." data-zh="生产智能体通常会使用多个小技能：提交技能、故障分诊技能、报告技能等。每个技能都应保持聚焦。">A production agent usually uses many small skills.</p></div><div class="quiz-block" data-quiz-id="skills-1.2"></div><label class="lesson-complete-row" data-lesson-id="skills-1.2"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-1.3"><h2><span class="lesson-num">1.3</span><span data-en="Skills vs Fine-tuning / RAG / System Prompt" data-zh="技能 vs 微调 / RAG / 系统提示">Skills vs Fine-tuning / RAG / System Prompt</span></h2><div class="lesson-body"><table class="compare-table"><tr><th>Method</th><th data-en="Best for" data-zh="最佳场景">Best for</th></tr><tr><td>Skills</td><td data-en="Behavior workflows" data-zh="行为工作流">Behavior workflows</td></tr><tr><td>RAG</td><td data-en="Knowledge retrieval" data-zh="知识检索">Knowledge retrieval</td></tr><tr><td>Fine-tuning</td><td data-en="Style/latent behavior" data-zh="风格/潜在行为">Style/latent behavior</td></tr></table></div><div class="quiz-block" data-quiz-id="skills-1.3"></div><label class="lesson-complete-row" data-lesson-id="skills-1.3"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-2.1"><h2><span class="lesson-num">2.1</span><span data-en="SKILL.md Anatomy" data-zh="SKILL.md结构">SKILL.md Anatomy</span></h2><div class="lesson-body"><div class="code-block"><button class="copy-btn">Copy</button><pre><code class="language-markdown">---
+name: code-review
+version: 1.0.0
+triggers:
+  - intent: "review my code"
+---
+# Mission
+Review code for correctness, readability, and risk.</code></pre></div></div><div class="quiz-block" data-quiz-id="skills-2.1"></div><label class="lesson-complete-row" data-lesson-id="skills-2.1"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-2.2"><h2><span class="lesson-num">2.2</span><span data-en="Trigger Patterns" data-zh="触发模式">Trigger Patterns</span></h2><div class="lesson-body"><p data-en="Use exact phrases for deterministic actions and intent triggers for semantic activation." data-zh="对确定性动作使用精确短语触发，对语义激活使用意图触发。">Use exact phrases for deterministic actions and intent triggers for semantic activation.</p></div><div class="quiz-block" data-quiz-id="skills-2.2"></div><label class="lesson-complete-row" data-lesson-id="skills-2.2"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-2.3"><h2><span class="lesson-num">2.3</span><span data-en="YAML Frontmatter Deep Dive" data-zh="YAML前置数据深度解析">YAML Frontmatter Deep Dive</span></h2><div class="lesson-body"><div class="code-block"><button class="copy-btn">Copy</button><pre><code class="language-yaml">name: commit-helper
+version: 1.2.0
+owner: platform-ai
+inputs:
+  required: [diff_summary]
+outputs:
+  format: conventional-commit</code></pre></div></div><div class="quiz-block" data-quiz-id="skills-2.3"></div><label class="lesson-complete-row" data-lesson-id="skills-2.3"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-3.1"><h2><span class="lesson-num">3.1</span><span data-en="Instruction Body Design" data-zh="指令正文设计">Instruction Body Design</span></h2><div class="lesson-body"><p data-en="Write model-facing directives: role, constraints, checklist, output format, and failure policy." data-zh="编写面向模型的指令：角色、约束、检查清单、输出格式与失败策略。">Write model-facing directives.</p></div><div class="quiz-block" data-quiz-id="skills-3.1"></div><label class="lesson-complete-row" data-lesson-id="skills-3.1"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-3.2"><h2><span class="lesson-num">3.2</span><span data-en="Walkthrough: Code-Review Skill" data-zh="实战：代码审查技能">Walkthrough: Code-Review Skill</span></h2><div class="lesson-body"><div class="code-block"><button class="copy-btn">Copy</button><pre><code class="language-markdown">## Steps
+1. Parse changed files.
+2. Categorize risks: correctness, security, maintainability.
+3. Output issues with severity and fix hints.
+4. End with "ship / needs changes" recommendation.</code></pre></div></div><div class="quiz-block" data-quiz-id="skills-3.2"></div><label class="lesson-complete-row" data-lesson-id="skills-3.2"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-3.3"><h2><span class="lesson-num">3.3</span><span data-en="Testing & Iteration" data-zh="测试与迭代">Testing & Iteration</span></h2><div class="lesson-body"><p data-en="Evaluate skills with replay tests and adversarial prompts. Track false-trigger and missed-trigger rates." data-zh="使用回放测试与对抗提示评估技能。跟踪误触发率与漏触发率。">Evaluate skills with replay tests and adversarial prompts.</p></div><div class="quiz-block" data-quiz-id="skills-3.3"></div><label class="lesson-complete-row" data-lesson-id="skills-3.3"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-4.1"><h2><span class="lesson-num">4.1</span><span data-en="Composition & Stacking" data-zh="组合与叠加">Composition & Stacking</span></h2><div class="lesson-body"><p data-en="Design precedence rules: safety skills first, domain skills second, formatting skills last." data-zh="设计优先级规则：安全技能优先，领域技能其次，格式技能最后。">Design precedence rules.</p></div><div class="quiz-block" data-quiz-id="skills-4.1"></div><label class="lesson-complete-row" data-lesson-id="skills-4.1"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+
+    <section class="lesson-section" id="skills-4.2"><h2><span class="lesson-num">4.2</span><span data-en="Common Pitfalls & Library Design" data-zh="常见陷阱与技能库设计">Common Pitfalls & Library Design</span></h2><div class="lesson-body"><ul><li data-en="Avoid giant monolithic skills." data-zh="避免巨型单体技能。">Avoid giant monolithic skills.</li><li data-en="Version every skill and deprecate safely." data-zh="为每个技能做版本管理，并安全弃用。">Version every skill and deprecate safely.</li></ul></div><div class="quiz-block" data-quiz-id="skills-4.2"></div><label class="lesson-complete-row" data-lesson-id="skills-4.2"><input type="checkbox"/><span data-en="Mark lesson complete" data-zh="标记本课完成">Mark lesson complete</span></label></section>
+  </main>
+</div>
+
+<footer class="site-footer"><p data-en="Skills Engineering Track" data-zh="技能工程学习路径">Skills Engineering Track</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
